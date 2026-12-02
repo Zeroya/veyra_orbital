@@ -1,0 +1,12 @@
+Models were downloaded and are served from this folder. None of the ship, crew, planet, station, terrain, or interior meshes are built from primitive shapes in the app.
+
+Public domain, models.codelove.in (no attribution required; insignia on the meshes are not an endorsement):
+- saturn-v.glb — Saturn V, 34,814 triangles. https://models.codelove.in/models/saturn-v/
+- space-shuttle-a.glb — Space Shuttle, 120,215 triangles. https://models.codelove.in/models/space-shuttle-a/
+- gemini-spacesuit.glb — Gemini spacesuit, 114,463 triangles. https://models.codelove.in/models/gemini-spacesuit/
+- mercury-spacesuit.glb — Mercury spacesuit, 110,252 triangles. https://models.codelove.in/models/mercury-spacesuit/
+- iss-b.glb — International Space Station, 119,279 triangles. https://models.codelove.in/models/international-space-station-iss-b/
+- corridor.glb, room.glb, door.glb — CC0 Modular Space Kit (corridor, room small, gate door with window). https://models.codelove.in/models/collection/modular-space-kit/
+
+CC0, mint.gg free 3D models:
+- earth.glb — Planet Earth Globe, 19,512 triangles. https://mint.gg/free-3d-models/planet-earth-globe
