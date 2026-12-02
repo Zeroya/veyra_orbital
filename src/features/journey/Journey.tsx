@@ -32,8 +32,8 @@ const copy: Record<JourneyStage, { kicker: string; title: string; body: string }
   },
   inside: {
     kicker: 'The cabins',
-    title: 'Walk the corridor',
-    body: 'Click to look, then W A S D to walk. Each door shows the price in ETH, the date, and whether the cabin is open.',
+    title: 'Начать игру',
+    body: 'The corridor is waiting. Look with the mouse, walk with W A S D, and press E at a door.',
   },
 }
 
@@ -53,6 +53,7 @@ export function Journey() {
   const [progress, setProgress] = useState(0)
   const [coarse, setCoarse] = useState(false)
   const [near, setNear] = useState<CabinId | null>(null)
+  const [playing, setPlaying] = useState(false)
   const [vrNote, setVrNote] = useState('')
   const { stage, t } = stageFromProgress(progress)
 
@@ -102,7 +103,13 @@ export function Journey() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const interactive = stage === 'rotate' || stage === 'inside'
+  useEffect(() => {
+    if (stage !== 'inside') {
+      setPlaying(false)
+    }
+  }, [stage])
+
+  const interactive = stage === 'rotate' || (stage === 'inside' && playing)
   const nearCabin = near ? cabinById(near) : null
   const nearStatus = near ? cabinStatus(near, held) : null
 
@@ -114,7 +121,15 @@ export function Journey() {
         style={{ pointerEvents: interactive ? 'auto' : 'none', touchAction: stage === 'inside' ? 'none' : 'auto' }}
       >
         <Suspense fallback={null}>
-          <JourneyCanvas stage={stage} t={t} reduced={reduced} coarse={coarse} held={held} onNear={setNear} />
+          <JourneyCanvas
+            stage={stage}
+            t={t}
+            reduced={reduced}
+            coarse={coarse}
+            held={held}
+            playing={playing}
+            onNear={setNear}
+          />
         </Suspense>
       </div>
 
@@ -129,7 +144,7 @@ export function Journey() {
               className="pointer-events-none flex min-h-dvh flex-col justify-end px-page pt-28 pb-28"
               aria-hidden={stage !== item}
             >
-              <div className="pointer-events-none max-w-xl bg-void/75 p-5 sm:p-6">
+              <div className={`pointer-events-none max-w-xl bg-void/75 p-5 sm:p-6 ${item === 'inside' && playing ? 'invisible' : ''}`}>
                 <p className="label">{panel.kicker}</p>
                 {heading === 'h1' ? (
                   <h1 className="mt-4">{panel.title}</h1>
@@ -164,11 +179,19 @@ export function Journey() {
                     ) : null}
                   </div>
                 ) : null}
-                {item === 'inside' ? (
-                  <p className="pointer-events-auto mt-4">
+                {item === 'inside' && !playing ? (
+                  <p className="pointer-events-auto mt-6 flex flex-wrap items-center gap-3">
+                    <button
+                      id="play-ship"
+                      type="button"
+                      className="border border-champagne bg-champagne px-6 py-3 text-void"
+                      onClick={() => setPlaying(true)}
+                    >
+                      Давай
+                    </button>
                     <button
                       type="button"
-                      className="border border-paper/40 px-4 py-2"
+                      className="border border-paper/40 px-4 py-3"
                       onClick={() => {
                         enterShipVR().catch(() => {
                           setVrNote('This browser has no VR headset. Walking still works here.')
@@ -177,7 +200,7 @@ export function Journey() {
                     >
                       Enter VR
                     </button>
-                    {vrNote ? <span className="mt-2 block text-mist">{vrNote}</span> : null}
+                    {vrNote ? <span className="basis-full text-mist">{vrNote}</span> : null}
                   </p>
                 ) : null}
               </div>
@@ -186,7 +209,13 @@ export function Journey() {
         })}
       </div>
 
-      {stage === 'inside' && coarse ? (
+      {stage === 'inside' && playing ? (
+        <p className="fixed bottom-8 left-page z-20 bg-void/80 px-4 py-2 text-paper">
+          {near ? 'E — open the door' : 'Mouse to look · W A S D to walk'}
+        </p>
+      ) : null}
+
+      {stage === 'inside' && playing && coarse ? (
         <div className="fixed right-4 bottom-6 z-20 flex gap-2">
           <HoldButton label="Fwd" name="forward" />
           <HoldButton label="Back" name="backward" />

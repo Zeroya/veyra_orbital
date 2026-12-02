@@ -13,6 +13,7 @@ const keyMap = [
   { name: 'backward', keys: ['ArrowDown', 'KeyS'] },
   { name: 'left', keys: ['ArrowLeft', 'KeyA'] },
   { name: 'right', keys: ['ArrowRight', 'KeyD'] },
+  { name: 'use', keys: ['KeyE'] },
 ]
 
 const xrStore = createXRStore()
@@ -23,6 +24,7 @@ export default function JourneyCanvas({
   reduced,
   coarse,
   held,
+  playing,
   onNear,
 }: {
   stage: JourneyStage
@@ -30,6 +32,7 @@ export default function JourneyCanvas({
   reduced: boolean
   coarse: boolean
   held: Partial<Record<CabinId, true>>
+  playing: boolean
   onNear: (id: CabinId | null) => void
 }) {
   useEffect(() => {
@@ -46,7 +49,7 @@ export default function JourneyCanvas({
       >
         <XR store={xrStore}>
           {stage === 'inside' ? (
-            <Interior coarse={coarse} held={held} onNear={onNear} />
+            <Interior coarse={coarse} held={held} playing={playing} onNear={onNear} />
           ) : (
             <Exterior stage={stage} t={t} reduced={reduced} />
           )}
