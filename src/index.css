@@ -1,15 +1,119 @@
 @import 'tailwindcss';
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Outfit Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+  --color-void: #0c0b0a;
+  --color-paper: #f6f1e7;
+  --color-mist: #c4b8a6;
+  --color-champagne: #c6a36a;
+  --spacing-page: clamp(1.25rem, 4vw, 4.5rem);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-paper);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-void);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 380;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 520;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144, 'wght' 520;
+  }
+
+  h1 {
+    max-width: 12ch;
+    font-size: clamp(3.25rem, 9vw, 7.75rem);
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 1.15;
+    font-variation-settings: 'opsz' 48, 'wght' 500;
+  }
+
+  p {
+    max-width: 38rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--color-champagne) 80%, transparent);
+    text-underline-offset: 0.22em;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-champagne);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-champagne);
 }

@@ -1,23 +1,16 @@
-import logo from './logo.svg'
-import './App.css'
+import { usePrefersReducedMotion } from './lib/motion'
 
 export default function App() {
+  const reducedMotion = usePrefersReducedMotion()
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <main
+      className="flex min-h-dvh flex-col justify-end px-page pb-page"
+      data-motion={reducedMotion ? 'reduced' : 'full'}
+    >
+      <span className="mb-8 block h-px w-12 bg-champagne" aria-hidden="true" />
+      <h1>Veyra Orbital</h1>
+      <p className="mt-8 text-mist">Week-long stays on a private station.</p>
+    </main>
   )
 }
