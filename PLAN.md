@@ -20,7 +20,7 @@ The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUI
 - [x] Requirements and project rules
 - [x] Vite + TypeScript, Create React App removed
 - [x] Tailwind, Framer Motion, React Three Fiber, React Router installed
-- [ ] Crypto domain: viem, zod, seat NFT, and backing NFT. No pages and no wallet button
+- [x] Crypto domain: viem, zod, seat NFT, and backing NFT. No pages and no wallet button
 
 ## Feature blocks
 

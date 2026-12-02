@@ -12,3 +12,10 @@ npm start        # http://localhost:5173
 npm run build
 npm run preview
 ```
+
+Crypto and NFT issuance live in `server/`. That package has no pages.
+
+```bash
+npm install --prefix server
+npm run typecheck --prefix server
+```
