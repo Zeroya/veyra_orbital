@@ -20,6 +20,7 @@ The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUI
 - [x] Requirements and project rules
 - [x] Vite + TypeScript, Create React App removed
 - [x] Tailwind, Framer Motion, React Three Fiber, React Router installed
+- [x] Crypto domain: viem, zod, seat NFT, and backing NFT. No pages and no wallet button
 
 ## Feature blocks
 
@@ -47,8 +48,9 @@ Each item is one pull request. Do not start the next block inside the previous p
 - **3D.** `@react-three/fiber`, `@react-three/drei`, `three`. Earth + orbit, not a cabin configurator.
 - **Routing.** `react-router-dom`. Landing at `/`, reserve at `/reserve`.
 - **Validation.** Zod on the server and on the client, shared shapes where practical.
-- **Data.** One `reservations` table. The API returns a short reference code. There is no payment and no user account.
-- **Copy.** English. Fictional. “Reserve” means a request for a seat, not a charged booking.
+- **Data.** One `reservations` table. The API returns a short reference code. There is no card checkout and no user account.
+- **Crypto.** A seat can be paid in crypto, and crypto can be invested in the program. Each accepted payment or investment creates one NFT: `seat` or `backing`. Logic lives in `server/` and does not broadcast transactions. Copy must not promise profit or interest.
+- **Copy.** English. Fictional. “Reserve” means a request for a seat. Crypto payment is a later step, not a card charge.
 - **Hosting, chosen at deploy time.** Frontend on a static host, API on Railway (or equivalent), Postgres on Neon.
 
 ## Suggested commit subjects
@@ -57,6 +59,8 @@ Each item is one pull request. Do not start the next block inside the previous p
 - `docs: add project requirements and engineering rules`
 - `chore: move the app from Create React App to Vite and TypeScript`
 - `chore: add Tailwind, motion, 3D, and routing libraries`
+- `docs: describe crypto payment, investment, and NFTs`
+- `feat: add NFT issuance and the crypto libraries`
 - `feat: add the visual design system`
 - `feat: add the site shell and routes`
 - `feat: add the landing hero`
