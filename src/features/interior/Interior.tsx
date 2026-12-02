@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react'
 import { Vector3 } from 'three'
 import { cabinById, type CabinId } from '../../storage/cabins'
 import { cabinStatus } from '../../storage/booking-store'
-import { EarthGlobe } from '../journey/Ship'
-import { Toon } from '../journey/materials'
+import { DownloadedModel } from '../journey/DownloadedModel'
+import { modelUrls } from '../journey/models'
 import { canWalk, nearestDoor } from './layout'
 import { touchWalk } from './touch-walk'
 
@@ -18,7 +18,7 @@ function Walker({
 }) {
   const camera = useThree((state) => state.camera)
   const [, getKeys] = useKeyboardControls()
-  const position = useRef(new Vector3(0, 1.55, 0.35))
+  const position = useRef(new Vector3(0, 1.55, -0.4))
   const yaw = useRef(Math.PI)
   const direction = useRef(new Vector3())
   const strafe = useRef(new Vector3())
@@ -114,67 +114,16 @@ function DoorSign({
 
   return (
     <group position={position} rotation={rotation}>
-      <mesh>
-        <boxGeometry args={[1.2, 0.9, 0.06]} />
-        <Toon color={color} />
-      </mesh>
-      <Text position={[0, 0.2, 0.05]} fontSize={0.1} color="#1c140e" anchorX="center" anchorY="middle">
+      <Text position={[0, 0.22, 0]} fontSize={0.12} color={color} anchorX="center" anchorY="middle">
         {`${cabin.name}  ${cabin.priceEth} ETH`}
       </Text>
-      <Text position={[0, -0.02, 0.05]} fontSize={0.08} color="#1c140e" anchorX="center" anchorY="middle">
+      <Text position={[0, 0, 0]} fontSize={0.09} color="#f6f1e7" anchorX="center" anchorY="middle">
         {cabin.date}
       </Text>
-      <Text position={[0, -0.22, 0.05]} fontSize={0.09} color="#1c140e" anchorX="center" anchorY="middle">
+      <Text position={[0, -0.2, 0]} fontSize={0.1} color={color} anchorX="center" anchorY="middle">
         {label}
       </Text>
     </group>
-  )
-}
-
-function CabinRoom({ center, outward }: { center: [number, number]; outward: -1 | 1 }) {
-  const [x, z] = center
-  const far = x + outward * 1.55
-
-  return (
-    <group>
-      <mesh position={[x, 0.04, z]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[3.1, 2.6]} />
-        <Toon color="#e0b57a" />
-      </mesh>
-      <mesh position={[x, 2.45, z]} rotation={[Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[3.1, 2.6]} />
-        <Toon color="#f6e3c6" />
-      </mesh>
-      <mesh position={[far, 1.25, z]}>
-        <boxGeometry args={[0.08, 2.5, 2.6]} />
-        <Toon color="#f4d2aa" />
-      </mesh>
-      <mesh position={[x, 1.25, z - 1.3]}>
-        <boxGeometry args={[3.1, 2.5, 0.08]} />
-        <Toon color="#f7dcc0" />
-      </mesh>
-      <mesh position={[x, 1.25, z + 1.3]}>
-        <boxGeometry args={[3.1, 2.5, 0.08]} />
-        <Toon color="#f7dcc0" />
-      </mesh>
-      <mesh position={[x - outward * 0.35, 0.28, z + 0.2]}>
-        <boxGeometry args={[1.15, 0.28, 1.7]} />
-        <Toon color="#f7f1e6" />
-      </mesh>
-      <mesh position={[x - outward * 0.35, 0.48, z + 0.85]}>
-        <boxGeometry args={[1.1, 0.12, 0.42]} />
-        <Toon color="#d98b8b" />
-      </mesh>
-    </group>
-  )
-}
-
-function Wall({ position, size }: { position: [number, number, number]; size: [number, number, number] }) {
-  return (
-    <mesh position={position}>
-      <boxGeometry args={size} />
-      <Toon color="#f3d3ad" />
-    </mesh>
   )
 }
 
@@ -189,37 +138,22 @@ export function Interior({
 }) {
   return (
     <>
-      <color attach="background" args={['#1a120e']} />
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[0, 4, -4]} intensity={0.85} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -5.4]}>
-        <planeGeometry args={[2.3, 12.8]} />
-        <Toon color="#d7a15c" />
-      </mesh>
-      <mesh position={[0, 2.5, -5.4]}>
-        <boxGeometry args={[2.3, 0.08, 12.8]} />
-        <Toon color="#f8e6cb" />
-      </mesh>
-      <Wall position={[-1.15, 1.25, -0.8]} size={[0.08, 2.5, 3.3]} />
-      <Wall position={[-1.15, 1.25, -6.35]} size={[0.08, 2.5, 5.4]} />
-      <Wall position={[-1.15, 1.25, -10.95]} size={[0.08, 2.5, 1.3]} />
-      <Wall position={[1.15, 1.25, -2.3]} size={[0.08, 2.5, 6.3]} />
-      <Wall position={[1.15, 1.25, -9.1]} size={[0.08, 2.5, 5.1]} />
-      <mesh position={[0, 1.3, -11.75]}>
-        <boxGeometry args={[2.3, 2.6, 0.08]} />
-        <Toon color="#f3d3ad" />
-      </mesh>
-      <mesh position={[0, 1.45, -11.68]}>
-        <circleGeometry args={[0.55, 24]} />
-        <meshBasicMaterial color="#9fd0ee" />
-      </mesh>
-      <EarthGlobe position={[0, 1.45, -12.15]} scale={0.26} />
-      <CabinRoom center={[-2.85, -3]} outward={-1} />
-      <CabinRoom center={[2.85, -6]} outward={1} />
-      <CabinRoom center={[-2.95, -9.65]} outward={-1} />
-      <DoorSign id="dawn" position={[-1.22, 1.55, -3]} rotation={[0, Math.PI / 2, 0]} held={held} />
-      <DoorSign id="meridian" position={[1.22, 1.55, -6]} rotation={[0, -Math.PI / 2, 0]} held={held} />
-      <DoorSign id="apogee" position={[-1.22, 1.55, -9.65]} rotation={[0, Math.PI / 2, 0]} held={held} />
+      <color attach="background" args={['#07080c']} />
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[2, 6, 2]} intensity={0.9} />
+      <DownloadedModel url={modelUrls.corridor} position={[0, 0, -2]} rotation={[0, Math.PI / 2, 0]} />
+      <DownloadedModel url={modelUrls.corridor} position={[0, 0, -6]} rotation={[0, Math.PI / 2, 0]} />
+      <DownloadedModel url={modelUrls.corridor} position={[0, 0, -10]} rotation={[0, Math.PI / 2, 0]} />
+      <DownloadedModel url={modelUrls.room} position={[8, 0, -2]} />
+      <DownloadedModel url={modelUrls.room} position={[-8, 0, -6]} />
+      <DownloadedModel url={modelUrls.room} position={[8, 0, -10]} />
+      <DownloadedModel url={modelUrls.door} position={[2.05, 0, -2]} rotation={[0, Math.PI / 2, 0]} />
+      <DownloadedModel url={modelUrls.door} position={[-2.05, 0, -6]} rotation={[0, -Math.PI / 2, 0]} />
+      <DownloadedModel url={modelUrls.door} position={[2.05, 0, -10]} rotation={[0, Math.PI / 2, 0]} />
+      <DownloadedModel url={modelUrls.earth} position={[0, 1.6, -14.5]} size={1.4} />
+      <DoorSign id="dawn" position={[1.15, 1.7, -2]} rotation={[0, -Math.PI / 2, 0]} held={held} />
+      <DoorSign id="meridian" position={[-1.15, 1.7, -6]} rotation={[0, Math.PI / 2, 0]} held={held} />
+      <DoorSign id="apogee" position={[1.15, 1.7, -10]} rotation={[0, -Math.PI / 2, 0]} held={held} />
       <Walker coarse={coarse} onNear={onNear} />
     </>
   )
