@@ -15,7 +15,7 @@ The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUI
 ## Foundation
 
 - [x] Delivery plan (this file)
-- [ ] Requirements and project rules
+- [x] Requirements and project rules
 - [ ] Vite + TypeScript, Create React App removed
 - [ ] Tailwind, Framer Motion, React Three Fiber, React Router installed
 
