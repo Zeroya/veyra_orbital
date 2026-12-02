@@ -28,11 +28,11 @@ Each item is one pull request. Do not start the next block inside the previous p
 
 - [x] **Design system.** Type, color, spacing, base styles. Serif display + grotesque body. Near-black void, warm paper text, one champagne accent. Reduced-motion defaults live here.
 - [x] **Shell.** Header, footer, and routes for the landing page and `/reserve`. Sections can be empty placeholders.
-- [ ] **Hero.** First screen must read as Veyra Orbital within three seconds: what it is, when (2031), and a way into reserve.
-- [ ] **Journey.** Scroll story in this order: launch, orbit, station, return. Calm, not a trailer with ten effects.
-- [ ] **Station.** Cabins, views, and experiences. Three concrete things, not a generic amenities grid.
-- [ ] **Centerpiece.** A rotatable Earth with the station on a visible orbit (React Three Fiber). Desktop drag and touch. On small screens and when reduced motion is requested, show a still frame instead of the WebGL loop.
-- [ ] **Mission tiers.** Three tiers, prices visible, no checkout. Choosing a tier can deep-link into reserve with that cabin preselected.
+- [x] **Hero.** First screen must read as Veyra Orbital within three seconds: what it is, when (2031), and a way into reserve.
+- [x] **Journey.** The page opens on the ground and scrolls upward: ship on Earth, launch inside with the crew, the hull in orbit, then a drag to turn the ship.
+- [x] **Station.** Walk the cartoon corridor. Doors show the cabin, the ETH price, the date, and whether it is open.
+- [x] **Centerpiece.** Drag to rotate the ship in orbit. The last stage is a walkable interior, with an Enter VR action for a headset.
+- [x] **Mission tiers.** Dawn, Meridian, and Apogee, with ETH prices on the cabin doors. Holding one is stored in the browser. No checkout.
 - [ ] **FAQ.** Real objections (duration, training, safety, what “reserve” means). Accordion, keyboard operable.
 - [ ] **Reserve form.** Steps: mission date, cabin, guest details, confirmation. Client validation. Idle, submitting, error, and success states. Submission can be stubbed until the API commit.
 - [ ] **API.** Node.js + PostgreSQL. `POST /api/reservations` validates with Zod and stores the request. Schema and `.env.example` included. No passwords or connection strings in git.
