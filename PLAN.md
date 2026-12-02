@@ -1,16 +1,18 @@
 # Veyra Orbital — delivery plan
 
-Launch site for a fictional low-Earth-orbit stay. Work proceeds one feature block at a time. Each block is its own commit on `main`. Do not squash. When a block is done, mark it here in that same commit.
+Launch site for a fictional low-Earth-orbit stay. Work proceeds one feature block at a time. Each block is its own branch and pull request into `main`. Do not squash. When a block is done, mark it here in the commit that finishes it.
 
 The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUIREMENTS.md).
 
 ## How we ship a block
 
-1. Build only that block.
-2. Check it at 375px and at a desktop width, including `prefers-reduced-motion` when the block animates.
-3. `npm run build` must pass.
-4. Commit just that block, with the checkbox below flipped to `[x]`.
-5. Push `main`. Do not push secrets.
+1. From the latest `main`, create a branch named after the block, for example `feat/design-system`.
+2. Build only that block. Commits stay on this branch.
+3. Check it at 375px and at a desktop width, including `prefers-reduced-motion` when the block animates.
+4. `npm run build` must pass.
+5. Commit on the branch, and flip the checkbox below to `[x]` in the commit that finishes the block.
+6. Push the branch, open a pull request into `main`, then merge that pull request. Merge commits stay intact. Do not squash.
+7. Do not push secrets.
 
 ## Foundation
 
@@ -21,7 +23,7 @@ The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUI
 
 ## Feature blocks
 
-Each item is one commit. Do not start the next block inside the previous commit.
+Each item is one pull request. Do not start the next block inside the previous pull request.
 
 - [ ] **Design system.** Type, color, spacing, base styles. Serif display + grotesque body. Near-black void, warm paper text, one champagne accent. Reduced-motion defaults live here.
 - [ ] **Shell.** Header, footer, and routes for the landing page and `/reserve`. Sections can be empty placeholders.

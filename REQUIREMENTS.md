@@ -47,7 +47,7 @@ The form has real validation and visible idle, submitting, error, and success st
 
 ## Engineering rules
 
-- One feature block from PLAN.md per commit. Do not mix the next block in “while we are here”.
+- One feature block from PLAN.md per pull request. Branch from `main`, commit on that branch, push it, open the pull request, then merge into `main` without squashing. Do not mix the next block in “while we are here”.
 - TypeScript is strict. Do not use `any`. Do not silence errors with a blanket `ts-ignore`.
 - Prefer small components with props typed at the boundary. Keep section data (tiers, FAQ, mission windows) in typed modules, not scattered through JSX.
 - Semantic HTML first: one `h1`, real buttons, labelled inputs, keyboard access, visible focus.
