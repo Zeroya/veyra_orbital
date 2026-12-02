@@ -8,7 +8,7 @@ Requirements and the build order are in [REQUIREMENTS.md](./REQUIREMENTS.md) and
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm start        # http://localhost:5173
 npm run build
 npm run preview
 ```
