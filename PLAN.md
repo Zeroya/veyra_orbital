@@ -27,7 +27,7 @@ The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUI
 Each item is one pull request. Do not start the next block inside the previous pull request.
 
 - [x] **Design system.** Type, color, spacing, base styles. Serif display + grotesque body. Near-black void, warm paper text, one champagne accent. Reduced-motion defaults live here.
-- [ ] **Shell.** Header, footer, and routes for the landing page and `/reserve`. Sections can be empty placeholders.
+- [x] **Shell.** Header, footer, and routes for the landing page and `/reserve`. Sections can be empty placeholders.
 - [ ] **Hero.** First screen must read as Veyra Orbital within three seconds: what it is, when (2031), and a way into reserve.
 - [ ] **Journey.** Scroll story in this order: launch, orbit, station, return. Calm, not a trailer with ten effects.
 - [ ] **Station.** Cabins, views, and experiences. Three concrete things, not a generic amenities grid.
