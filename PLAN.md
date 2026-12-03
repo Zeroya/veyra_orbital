@@ -31,7 +31,7 @@ Each item is one pull request. Do not start the next block inside the previous p
 - [x] **Landing.** Editorial split: “The orbital retreat” and two reserve actions on the left. A downloaded wheel station turns on the right. Reduced motion holds it still.
 - [x] **FAQ.** Real objections (duration, training, safety, what “reserve” means). Accordion, keyboard operable.
 - [x] **Reserve form.** Steps: mission date, cabin, guest details, confirmation. Client validation. Idle, submitting, error, and success states. Submission can be stubbed until the API commit. No payment.
-- [ ] **API.** Node.js + PostgreSQL. `POST /api/reservations` validates with Zod and stores the request. Schema and `.env.example` included. No passwords or connection strings in git.
+- [x] **API.** Node.js + PostgreSQL. `POST /api/reservations` validates with Zod and stores the request. Schema and `.env.example` included. No passwords or connection strings in git.
 - [ ] **Wire the form.** The reserve flow calls the API. Success shows the reference code returned by the server. Errors stay on the form.
 - [ ] **Hardening.** Pass from 375px to 1920px, keyboard and contrast, lazy-load the 3D scene, and check that mobile does not boot Three.js on first paint.
 - [ ] **AI notes.** `AI_NOTES.md` for the submission: tools used, key prompts, mistakes, and what was written by hand.
