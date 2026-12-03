@@ -17,10 +17,12 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       </a>
       <header className="topbar">
         <Link to="/" className="mark" aria-label="Veyra Orbital, home">
-          <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
-            <circle cx="24" cy="24" r="18" fill="none" stroke="#111" strokeWidth="1.4" />
-            <circle cx="24" cy="24" r="6" fill="none" stroke="#111" strokeWidth="1.4" />
-            <path d="M24 6v6M24 36v6M6 24h6M36 24h6" stroke="#111" strokeWidth="1.4" />
+          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#111" />
+            <path
+              fill="#fff"
+              d="M34 12c-11.6 0-21 9.4-21 21s9.4 21 21 21c-7.8-2.2-13.4-9.6-13.4-18.2S26.2 14.2 34 12z"
+            />
           </svg>
         </Link>
         <p className="wordmark">VEYRA ORBITAL</p>

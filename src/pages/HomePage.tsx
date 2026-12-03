@@ -2,9 +2,16 @@ import { Link } from 'react-router-dom'
 import { SiteChrome } from '../components/SiteChrome'
 import { StationView } from '../features/station/StationView'
 
-function Altitude({ id }: { id?: string }) {
+function Altitude({ id, menu = false }: { id?: string; menu?: boolean }) {
   return (
     <p className="altitude" id={id}>
+      {menu ? (
+        <span className="menu" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      ) : null}
       <span aria-hidden="true">‹</span>
       Altitude: 408 km
       <span aria-hidden="true">›</span>
@@ -17,9 +24,13 @@ export function HomePage() {
     <SiteChrome>
       <main id="main" className="board" tabIndex={-1}>
         <section className="copy" id="experience" aria-labelledby="retreat-title">
-          <Altitude id="logistics" />
+          <Altitude id="logistics" menu />
           <h1 className="headline" id="retreat-title">
-            <span className="headline-main">The orbital retreat</span>
+            <span className="headline-main">
+              The orbital
+              <br />
+              retreat
+            </span>
             <span className="headline-row">
               <span className="spine">In orbit</span>
               <span className="headline-sub">Veyra Orbital</span>
