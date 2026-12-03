@@ -1,3 +1,6 @@
+import type { CabinId, MissionId } from '../../../shared/reservation'
+import { cabinIds, missionIds } from '../../../shared/reservation'
+
 export const missions = [
   {
     id: '2031-03',
@@ -19,7 +22,7 @@ export const missions = [
     label: 'December 2031',
     detail: '5–12 December. Seven days, ascent and return included.',
   },
-] as const
+] as const satisfies readonly { id: MissionId; label: string; detail: string }[]
 
 export const cabins = [
   {
@@ -37,10 +40,13 @@ export const cabins = [
     label: 'Suite',
     detail: 'The larger cabin at the hub. Room for up to four.',
   },
-] as const
+] as const satisfies readonly { id: CabinId; label: string; detail: string }[]
 
-export type MissionId = (typeof missions)[number]['id']
-export type CabinId = (typeof cabins)[number]['id']
+if (missions.length !== missionIds.length || cabins.length !== cabinIds.length) {
+  throw new Error('The cabin and window lists do not match the reservation rules.')
+}
+
+export type { CabinId, MissionId }
 
 export function missionById(id: string) {
   return missions.find((mission) => mission.id === id)

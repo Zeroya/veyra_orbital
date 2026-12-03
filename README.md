@@ -13,4 +13,4 @@ npm run build
 npm run preview
 ```
 
-The reservations API is not built yet. `server/` is only the TypeScript project that will hold it. There is no crypto and no NFT issuance.
+The reserve form does not call the API yet. `server/` accepts `POST /api/reservations` and stores the request in PostgreSQL. Copy `server/.env.example` to `server/.env`, set `DATABASE_URL`, then run `npm start` inside `server/`. There is no crypto and no NFT issuance.
