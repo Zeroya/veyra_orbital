@@ -63,10 +63,9 @@
 }
 
 .site {
-  height: 100dvh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .topbar {
@@ -118,10 +117,11 @@
 }
 
 .board {
-  flex: 1;
+  flex: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  min-height: 0;
+  height: calc(100dvh - 4.35rem);
+  min-height: 36rem;
 }
 
 .copy {
@@ -322,10 +322,94 @@
   align-self: flex-start;
 }
 
+.questions {
+  border-top: 1px solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+.questions-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.45rem 5rem;
+}
+
+.questions h2 {
+  margin: 0 0 2rem;
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 720;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.question {
+  border-top: 1px solid var(--color-ink);
+}
+
+.question:last-child {
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.question h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.question button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.mark-toggle {
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 450;
+  line-height: 1;
+}
+
+.question [role='region'] p {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0 3rem 1.35rem 0;
+  font-size: 1.02rem;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  padding: 1.4rem 1.45rem 1.6rem;
+  border-top: 1px solid var(--color-ink);
+  font-size: 0.72rem;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.colophon p {
+  margin: 0;
+}
+
 @media (max-width: 980px) {
   .site {
     height: auto;
-    overflow: visible;
   }
 
   .topbar {
@@ -349,6 +433,8 @@
 
   .board {
     grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
   }
 
   .copy {

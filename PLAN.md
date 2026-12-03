@@ -29,7 +29,7 @@ Each item is one pull request. Do not start the next block inside the previous p
 - [x] **Design system.** Black ink on white. Tight grotesque. The station sits on a black field.
 - [x] **Shell.** Header, wordmark, and routes for the landing page and `/reserve`.
 - [x] **Landing.** Editorial split: “The orbital retreat” and two reserve actions on the left. A downloaded wheel station turns on the right. Reduced motion holds it still.
-- [ ] **FAQ.** Real objections (duration, training, safety, what “reserve” means). Accordion, keyboard operable.
+- [x] **FAQ.** Real objections (duration, training, safety, what “reserve” means). Accordion, keyboard operable.
 - [ ] **Reserve form.** Steps: mission date, cabin, guest details, confirmation. Client validation. Idle, submitting, error, and success states. Submission can be stubbed until the API commit. No payment.
 - [ ] **API.** Node.js + PostgreSQL. `POST /api/reservations` validates with Zod and stores the request. Schema and `.env.example` included. No passwords or connection strings in git.
 - [ ] **Wire the form.** The reserve flow calls the API. Success shows the reference code returned by the server. Errors stay on the form.

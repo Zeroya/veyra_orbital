@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SiteChrome } from '../components/SiteChrome'
 import { StationView } from '../features/station/StationView'
+import { Faq } from '../sections/Faq'
 
 function Altitude({ id, menu = false }: { id?: string; menu?: boolean }) {
   return (
@@ -50,7 +51,7 @@ export function HomePage() {
           </div>
           <div className="copy-foot">
             <Altitude />
-            <a className="down" href="#station" aria-label="The station">
+            <a className="down" href="#questions" aria-label="Questions before you reserve">
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -63,6 +64,12 @@ export function HomePage() {
           <p className="corner corner-br">Altitude: 408 km</p>
         </section>
       </main>
+      <Faq />
+      <footer className="colophon">
+        <p>Veyra Orbital</p>
+        <p>A fictional stay in low Earth orbit. First flights in 2031.</p>
+        <Link to="/reserve">Reserve a seat</Link>
+      </footer>
     </SiteChrome>
   )
 }
