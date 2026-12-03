@@ -1,6 +1,6 @@
 # Veyra Orbital
 
-Launch site for a fictional week-long stay on a private station in low Earth orbit. First flights: 2031.
+Launch site for a fictional stay on a private station in low Earth orbit.
 
 Requirements and the build order are in [REQUIREMENTS.md](./REQUIREMENTS.md) and [PLAN.md](./PLAN.md).
 
@@ -13,9 +13,4 @@ npm run build
 npm run preview
 ```
 
-Crypto and NFT issuance live in `server/`. That package has no pages.
-
-```bash
-npm install --prefix server
-npm run typecheck --prefix server
-```
+The reservations API is not built yet. `server/` is only the TypeScript project that will hold it. There is no crypto and no NFT issuance.

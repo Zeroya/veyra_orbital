@@ -19,22 +19,18 @@ The product requirements and engineering rules live in [REQUIREMENTS.md](./REQUI
 - [x] Delivery plan (this file)
 - [x] Requirements and project rules
 - [x] Vite + TypeScript, Create React App removed
-- [x] Tailwind, Framer Motion, React Three Fiber, React Router installed
-- [x] Crypto domain: viem, zod, seat NFT, and backing NFT. No pages and no wallet button
+- [x] Tailwind, React Three Fiber, and React Router installed
+- [x] Crypto and NFTs removed from the product. They are out of scope.
 
 ## Feature blocks
 
 Each item is one pull request. Do not start the next block inside the previous pull request.
 
-- [x] **Design system.** Type, color, spacing, base styles. Serif display + grotesque body. Near-black void, warm paper text, one champagne accent. Reduced-motion defaults live here.
-- [x] **Shell.** Header, footer, and routes for the landing page and `/reserve`. Sections can be empty placeholders.
-- [x] **Hero.** First screen must read as Veyra Orbital within three seconds: what it is, when (2031), and a way into reserve.
-- [x] **Journey.** The page opens on the ground and scrolls upward: ship on Earth, launch inside with the crew, the hull in orbit, then a drag to turn the ship.
-- [x] **Station.** Walk the cartoon corridor. Doors show the cabin, the ETH price, the date, and whether it is open.
-- [x] **Centerpiece.** Drag to rotate the ship in orbit. The last stage is a walkable interior, with an Enter VR action for a headset.
-- [x] **Mission tiers.** Dawn, Meridian, and Apogee, with ETH prices on the cabin doors. Holding one is stored in the browser. No checkout.
+- [x] **Design system.** Black ink on white. Tight grotesque. The station sits on a black field.
+- [x] **Shell.** Header, wordmark, and routes for the landing page and `/reserve`.
+- [x] **Landing.** Editorial split: “The orbital retreat” and two reserve actions on the left. A downloaded wheel station turns on the right. Reduced motion holds it still.
 - [ ] **FAQ.** Real objections (duration, training, safety, what “reserve” means). Accordion, keyboard operable.
-- [ ] **Reserve form.** Steps: mission date, cabin, guest details, confirmation. Client validation. Idle, submitting, error, and success states. Submission can be stubbed until the API commit.
+- [ ] **Reserve form.** Steps: mission date, cabin, guest details, confirmation. Client validation. Idle, submitting, error, and success states. Submission can be stubbed until the API commit. No payment.
 - [ ] **API.** Node.js + PostgreSQL. `POST /api/reservations` validates with Zod and stores the request. Schema and `.env.example` included. No passwords or connection strings in git.
 - [ ] **Wire the form.** The reserve flow calls the API. Success shows the reference code returned by the server. Errors stay on the form.
 - [ ] **Hardening.** Pass from 375px to 1920px, keyboard and contrast, lazy-load the 3D scene, and check that mobile does not boot Three.js on first paint.
@@ -44,13 +40,12 @@ Each item is one pull request. Do not start the next block inside the previous p
 ## Decisions already made
 
 - **Stack.** Vite, React, TypeScript, Tailwind. Create React App does not meet the brief.
-- **Motion.** Framer Motion for UI. Add GSAP only if a later block cannot be done cleanly without it.
-- **3D.** `@react-three/fiber`, `@react-three/drei`, `three`. Earth + orbit, not a cabin configurator.
+- **Motion.** CSS, and the station's own turn in the 3D scene. Add a motion library only if a later block cannot be done cleanly without it.
+- **3D.** `@react-three/fiber`, `@react-three/drei`, `three`. One downloaded wheel station, turning. Not a model built from primitives.
 - **Routing.** `react-router-dom`. Landing at `/`, reserve at `/reserve`.
 - **Validation.** Zod on the server and on the client, shared shapes where practical.
-- **Data.** One `reservations` table. The API returns a short reference code. There is no card checkout and no user account.
-- **Crypto.** A seat can be paid in crypto, and crypto can be invested in the program. Each accepted payment or investment creates one NFT: `seat` or `backing`. Logic lives in `server/` and does not broadcast transactions. Copy must not promise profit or interest.
-- **Copy.** English. Fictional. “Reserve” means a request for a seat. Crypto payment is a later step, not a card charge.
+- **Data.** One `reservations` table. The API returns a short reference code. There is no card checkout, no user account, and no crypto.
+- **Copy.** English. Fictional. “Reserve” means a request for a seat.
 - **Hosting, chosen at deploy time.** Frontend on a static host, API on Railway (or equivalent), Postgres on Neon.
 
 ## Suggested commit subjects
@@ -59,15 +54,8 @@ Each item is one pull request. Do not start the next block inside the previous p
 - `docs: add project requirements and engineering rules`
 - `chore: move the app from Create React App to Vite and TypeScript`
 - `chore: add Tailwind, motion, 3D, and routing libraries`
-- `docs: describe crypto payment, investment, and NFTs`
-- `feat: add NFT issuance and the crypto libraries`
-- `feat: add the visual design system`
-- `feat: add the site shell and routes`
-- `feat: add the landing hero`
-- `feat: add the launch-to-return journey`
-- `feat: add the station section`
-- `feat: add the orbital centerpiece`
-- `feat: add mission tiers`
+- `docs: take crypto and NFTs out of the product`
+- `feat: replace the site with the orbital retreat and a turning station`
 - `feat: add the FAQ`
 - `feat: add the reserve flow`
 - `feat: add the reservations API`

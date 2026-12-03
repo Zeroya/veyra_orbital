@@ -1,5 +1,4 @@
-import '@fontsource-variable/fraunces/opsz.css'
-import '@fontsource-variable/outfit'
+import '@fontsource-variable/inter-tight'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
