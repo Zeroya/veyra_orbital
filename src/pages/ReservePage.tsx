@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
+import { SiteChrome } from '../components/SiteChrome'
 
 export function ReservePage() {
   return (
-    <main id="main" tabIndex={-1} className="flex flex-1 flex-col justify-end px-page pb-page">
-      <h1>Reserve a seat.</h1>
-      <p className="mt-8 text-mist">A request to hold one. No card is charged. The seat is paid in ETH.</p>
-      <p className="mt-6">
-        <Link to="/">Return home</Link>
-      </p>
-    </main>
+    <SiteChrome>
+      <main id="main" className="plain" tabIndex={-1}>
+        <h1>Reserve a seat.</h1>
+        <p>A request to hold one place on a later flight. Nothing is charged on this page.</p>
+        <Link className="seat seat-fill" to="/">
+          Return home
+        </Link>
+      </main>
+    </SiteChrome>
   )
 }

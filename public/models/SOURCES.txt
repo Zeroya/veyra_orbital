@@ -1,18 +1,4 @@
-Models were downloaded and are served from this folder. None of the ship, crew, planet, station, terrain, or interior meshes are built from primitive shapes in the app.
-
-Public domain, models.codelove.in (no attribution required; insignia on the meshes are not an endorsement):
-- saturn-v.glb — Saturn V, 34,814 triangles. https://models.codelove.in/models/saturn-v/
-- space-shuttle-a.glb — Space Shuttle, 120,215 triangles. https://models.codelove.in/models/space-shuttle-a/
-- gemini-spacesuit.glb — Gemini spacesuit, 114,463 triangles. https://models.codelove.in/models/gemini-spacesuit/
-- mercury-spacesuit.glb — Mercury spacesuit, 110,252 triangles. https://models.codelove.in/models/mercury-spacesuit/
-- iss-b.glb — International Space Station, 119,279 triangles. https://models.codelove.in/models/international-space-station-iss-b/
-- corridor.glb, room.glb, door.glb — CC0 Modular Space Kit (corridor, room small, gate door with window). https://models.codelove.in/models/collection/modular-space-kit/
+The station is a downloaded model. It is not built from primitive shapes.
 
 CC0, Grab3D Cozy Space Kit (no attribution required):
-- earth-surface.glb — Earth and Moon, real coastlines, 2K textures. https://grab3d.com/models/sci-fi/earth-and-moon/
-- launch-pad.glb — landing pad. https://grab3d.com/dl/landing-pad/landing-pad.glb
-- rocket-color.glb — painted rocket, 29,561 triangles. https://grab3d.com/models/sci-fi/rocket/
-- shuttle-color.glb — painted space shuttle. https://grab3d.com/models/sci-fi/space-shuttle/
-- ship-color.glb — painted sci-fi spaceship. https://grab3d.com/models/sci-fi/sci-fi-spaceship/
-- bunk.glb, locker.glb, chair.glb, table.glb, terminal.glb, lamp.glb, crate.glb — cabin equipment from the Cozy Sci-Fi Base kit.
-- medical.glb, oxygen.glb, console.glb, cryo.glb, holo.glb — medical pod, oxygen tank, control console, cryo pod, holo map table.
+- space-station.glb — wheel station, 29,708 triangles, 2K textures. https://grab3d.com/models/sci-fi/space-station/

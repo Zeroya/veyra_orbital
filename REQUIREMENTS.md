@@ -4,9 +4,9 @@ Working rules for the NexaPay full-stack test. The brief is fictional and is not
 
 ## Product
 
-Veyra Orbital sells week-long stays on a private space station in low Earth orbit. First flights are in 2031. The reader is a wealthy, design-conscious traveller. The site should feel premium, calm, and cinematic. After about ten seconds they should want to reserve a seat.
+Veyra Orbital sells week-long stays on a private space station in low Earth orbit. First flights are in 2031. The reader is a wealthy, design-conscious traveller. The site should feel premium, calm, and exact. After about ten seconds they should want to reserve a seat.
 
-The same product is a crypto system. A trip can be paid in crypto, and crypto can be invested in the program. Paying for a seat or investing creates a special NFT. There is still no card checkout.
+Crypto, wallets, and NFTs are not part of this product. A reservation is a request to hold a seat. It does not charge a card.
 
 This is our own design. Do not buy or clone a template. Do not build it in Framer, Webflow, or another no-code builder. Libraries and generated images are allowed. Take the level of craft from arianatmar.com, linear.app, and stripe.com. Do not copy their layout, type, or motion.
 
@@ -14,11 +14,8 @@ This is our own design. Do not buy or clone a template. Do not build it in Frame
 
 ### Landing page
 
-- A hero that makes the offer clear in the first three seconds.
-- Scroll-driven story, in order: launch, orbit, station, return.
-- The station itself: cabins, views, experiences.
-- One interactive centerpiece: a 3D Earth the visitor can rotate, with the station on a visible orbit.
-- Three mission tiers. No checkout and no payment step.
+- A hero that makes the offer clear in the first three seconds. The layout is the editorial split: the retreat headline on white, the station on black.
+- The station is one downloaded 3D wheel. It turns on its own. It is not assembled from boxes or spheres in the app.
 - FAQ.
 - Footer.
 
@@ -33,29 +30,18 @@ Multi-step flow:
 
 The form has real validation and visible idle, submitting, error, and success states. A successful submit is stored through our API (Node.js + PostgreSQL) and the confirmation shows the reference the API returns.
 
-“Reserve” is a request to hold a seat. It does not charge a card and it does not pretend a payment succeeded. Crypto payment and the NFT are a separate step, handled by the server module below. The pages for that step are not part of the crypto-domain block.
-
-### Crypto
-
-- A seat payment and an investment each create one NFT.
-- `seat` records a paid reservation: wallet, reservation reference, mission, cabin.
-- `backing` records crypto invested in Veyra Orbital: wallet and amount in wei.
-- An investment NFT is a fictional record of that amount. The copy and the metadata must not promise profit, interest, a dividend, or a share of a real company.
-- Amounts are integer wei. Wallet addresses are EVM addresses.
-- Issuance builds the NFT metadata and the mint calldata. It does not hold a private key and it does not send a transaction.
-- The chain, the contract address, and persistence in PostgreSQL arrive with the API block. Until then the module is pure: same input, same token id.
+“Reserve” is a request to hold a seat. It does not charge a card and it does not pretend a payment succeeded.
 
 ## Technical constraints
 
 - React + TypeScript on Vite. Tailwind for styling.
-- Motion: Framer Motion. 3D: Three.js via React Three Fiber and Drei.
+- Motion lives in the 3D station. 3D: Three.js via React Three Fiber and Drei.
 - Routing: React Router. `/` is the landing page, `/reserve` is the flow.
 - API: Node.js. PostgreSQL. Validate inputs with Zod on the server even if the client already checked them.
-- Crypto issuance uses viem and Zod in `server/`. Wallet UI libraries wait until a page needs them.
 - Any free host is fine (Railway, Neon, Supabase, or a static host for the frontend).
 - Responsive from 375px to 1920px.
 - Fast on a phone. The 3D scene is not part of the first paint on small screens.
-- Honor `prefers-reduced-motion`: no autoplaying loops, no scroll-jack, and the centerpiece falls back to a still.
+- Honor `prefers-reduced-motion`: the station holds still, and nothing else loops.
 - Public URL and a public GitHub history. Do not squash commits.
 
 ## Engineering rules
@@ -85,7 +71,7 @@ src/
   features/       reserve flow
   lib/            api client, motion preference, shared types
 server/
-  src/            crypto and NFT issuance, later the HTTP API
+  src/            the HTTP API, when that block lands
   db/             schema
 ```
 
@@ -126,7 +112,7 @@ A block is done when:
 ## Out of scope
 
 - Card checkout, bank transfers, invoices, accounts, and login
-- A promise of investment return, a token sale page, or a live mainnet deployment
+- Crypto payment, wallets, NFTs, a token sale, or a promise of investment return
 - A CMS or admin UI
 - Live inventory, seat maps, or real aerospace claims presented as fact
 - Internationalization
